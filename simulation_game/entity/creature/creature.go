@@ -1,11 +1,11 @@
 package creature
 
 import (
-	"simulation-golang/simulation_game/entity"
+	"simulation-golang/simulation_game/core"
 )
 
 type Creature interface {
-	entity.Occupier
+	core.Occupier
 
 	Speed() int
 	Hp() int
