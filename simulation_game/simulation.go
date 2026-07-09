@@ -7,7 +7,10 @@ import (
 )
 
 func Simulation() {
-	StartGame(make(map[core.Position]core.Occupier))
+
+	sim := make(map[core.Position]core.Occupier)
+
+	StartGame(sim)
 
 }
 
