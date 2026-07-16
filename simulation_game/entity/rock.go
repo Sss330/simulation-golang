@@ -8,10 +8,16 @@ type Rock struct {
 	position core.Position
 }
 
-func (r Rock) Position() core.Position {
+var _ core.Occupier = Rock{}
+
+func (r Rock) Pos() core.Position {
 	return r.position
 }
 
-func (t core.EntityType) EntityType() core.EntityType {
+func (Rock) Type() core.EntityType {
 	return core.RockType
+}
+
+func NewRock(position core.Position) Rock {
+	return Rock{position: position}
 }

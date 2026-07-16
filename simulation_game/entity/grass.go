@@ -5,17 +5,19 @@ import (
 )
 
 type Grass struct {
-	core.Occupier
+	position core.Position
 }
 
-func (g Grass) Type() core.EntityType {
+var _ core.Occupier = Grass{}
+
+func (Grass) Type() core.EntityType {
 	return core.GrassType
 }
 
 func (g Grass) Pos() core.Position {
-	return core.Position{}
+	return g.position
 }
 
-func newGrass() Grass {
-	return Grass{}
+func NewGrass(position core.Position) Grass {
+	return Grass{position: position}
 }

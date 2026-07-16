@@ -16,6 +16,7 @@ func Simulation() {
 
 func StartGame(simulationField map[core.Position]core.Occupier) {
 
-	simulationField[core.Position{}] = core.Occupier(entity.Grass{})
+	position := core.Position{X: 0, Y: 0}
+	simulationField[position] = entity.NewGrass(position)
 	fmt.Println(simulationField)
 }
