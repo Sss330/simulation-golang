@@ -9,10 +9,14 @@ type Predator struct {
 	attackMeasurement int
 }
 
-var _ Creature = Predator{}
+func (p *Predator) SetPos(position core.Position) {
+	p.position = position
+}
 
-func NewPredator(position core.Position, speed, hp, attackMeasurement int) Predator {
-	return Predator{
+var _ Creature = (*Predator)(nil)
+
+func NewPredator(position core.Position, speed, hp, attackMeasurement int) *Predator {
+	return &Predator{
 		position:          position,
 		speed:             speed,
 		hp:                hp,

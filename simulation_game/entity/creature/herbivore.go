@@ -8,10 +8,14 @@ type Herbivore struct {
 	hp       int
 }
 
-var _ Creature = Herbivore{}
+func (h *Herbivore) SetPos(position core.Position) {
+	h.position = position
+}
 
-func NewHerbivore(position core.Position, speed, hp int) Herbivore {
-	return Herbivore{position: position, speed: speed, hp: hp}
+var _ Creature = (*Herbivore)(nil)
+
+func NewHerbivore(position core.Position, speed, hp int) *Herbivore {
+	return &Herbivore{position: position, speed: speed, hp: hp}
 }
 
 func (Herbivore) Type() core.EntityType {

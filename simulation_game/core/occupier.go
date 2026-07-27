@@ -5,6 +5,7 @@ type Occupier interface {
 	Pos() Position
 }
 
-func doSome() {
-	println("doSome")
+type Movable interface {
+	Occupier
+	SetPos(position Position)
 }

@@ -5,7 +5,7 @@ import (
 )
 
 type Creature interface {
-	core.Occupier
+	core.Movable
 
 	Speed() int
 	Hp() int

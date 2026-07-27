@@ -5,7 +5,5 @@ import (
 )
 
 func main() {
-
 	simulation_game.Simulation()
-
 }
