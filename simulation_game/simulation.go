@@ -27,39 +27,54 @@ func StartGame(simulationMap *field.SimulationMap) {
 }
 
 func initMap(simulationMap *field.SimulationMap) {
-	for i := 0; i < simulationMap.Width(); i++ {
-		for j := 0; j < simulationMap.Height(); j++ {
 
-			for i := 0; i < grassNum; i++ {
-				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
+	grassAdded := 0
+	for grassAdded < grassNum {
+		pos := randomPosition(simulationMap)
 
-				grass := entity.NewGrass(pos)
-				addEntity(simulationMap, grass)
-			}
+		grass := entity.NewGrass(pos)
 
-			for i := 0; i < rock; i++ {
-				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
-
-				grass := entity.NewRock(pos)
-				addEntity(simulationMap, grass)
-			}
-
-			for i := 0; i < predator; i++ {
-				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
-
-				grass := creature.NewPredator(pos)
-				addEntity(simulationMap, grass)
-			}
-
-			for i := 0; i < herbivore; i++ {
-				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
-
-				grass := creature.NewHerbivore(pos)
-				addEntity(simulationMap, grass)
-			}
-
+		if _, ok := simulationMap.Add(grass); ok {
+			grassAdded++
 		}
 	}
+
+	rockAdded := 0
+	for rockAdded < rock {
+		pos := randomPosition(simulationMap)
+
+		rock := entity.NewRock(pos)
+
+		if _, ok := simulationMap.Add(rock); ok {
+			rockAdded++
+		}
+	}
+
+	herbivoreAdded := 0
+	for herbivoreAdded < herbivore {
+		pos := randomPosition(simulationMap)
+
+		grass := creature.NewHerbivore(pos)
+
+		if _, ok := simulationMap.Add(grass); ok {
+			herbivoreAdded++
+		}
+	}
+
+	predatorAdded := 0
+	for predatorAdded < predator {
+		pos := randomPosition(simulationMap)
+
+		grass := creature.NewPredator(pos)
+
+		if _, ok := simulationMap.Add(grass); ok {
+			predatorAdded++
+		}
+	}
+}
+
+func randomPosition(simulationMap *field.SimulationMap) core.Position {
+	return core.Position{Width: rand.Intn(simulationMap.Width()), Height: rand.Intn(simulationMap.Height())}
 }
 
 func addEntity(simulationField *field.SimulationMap, occupier core.Occupier) {
