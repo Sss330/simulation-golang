@@ -14,11 +14,11 @@ func (h *Herbivore) SetPos(position core.Position) {
 
 var _ Creature = (*Herbivore)(nil)
 
-func NewHerbivore(position core.Position, speed, hp int) *Herbivore {
-	return &Herbivore{position: position, speed: speed, hp: hp}
+func NewHerbivore(position core.Position) Herbivore {
+	return Herbivore{position, 1, 1}
 }
 
-func (Herbivore) Type() core.EntityType {
+func (h Herbivore) Type() core.EntityType {
 	return core.Herbivore
 }
 

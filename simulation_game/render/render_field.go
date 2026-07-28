@@ -22,21 +22,25 @@ func RenderMap(simulationMap *field.SimulationMap) string {
 
 	for height := 0; height < simulationMap.Height(); height++ {
 		for width := 0; width < simulationMap.Width(); width++ {
-			position := core.Position{Width: width, Height: height}
-			occupier, occupied := simulationMap.Get(position)
 
-			if !occupied {
+			pos := core.Position{Height: height, Width: width}
+
+			ocp, ex := simulationMap.Get(pos)
+
+			if !ex {
 				result.WriteString(emptyCellSticker)
 				continue
 			}
-			sticker, _ := entityStickers[occupier.Type()]
+
+			sticker, exists := entityStickers[ocp.Type()]
+
+			if !exists {
+				sticker = "❓"
+			}
 
 			result.WriteString(sticker)
 		}
-
-		if height < simulationMap.Height()-1 {
-			result.WriteByte('\n')
-		}
+		result.WriteByte('\n')
 	}
 
 	return result.String()

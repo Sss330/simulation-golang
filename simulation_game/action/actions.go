@@ -1,8 +1,8 @@
 package action
 
-type ActionType string
+type Type string
 
 const (
-	move ActionType = "move"
-	eat  ActionType = "eat"
+	move Type = "move"
+	eat  Type = "eat"
 )

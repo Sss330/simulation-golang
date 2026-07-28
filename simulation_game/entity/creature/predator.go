@@ -15,13 +15,8 @@ func (p *Predator) SetPos(position core.Position) {
 
 var _ Creature = (*Predator)(nil)
 
-func NewPredator(position core.Position, speed, hp, attackMeasurement int) *Predator {
-	return &Predator{
-		position:          position,
-		speed:             speed,
-		hp:                hp,
-		attackMeasurement: attackMeasurement,
-	}
+func NewPredator(position core.Position) Predator {
+	return Predator{position, 1, 1, 1}
 }
 
 func (Predator) Type() core.EntityType {

@@ -2,6 +2,7 @@ package simulation_game
 
 import (
 	"fmt"
+	"math/rand"
 	"simulation-golang/simulation_game/core"
 	"simulation-golang/simulation_game/entity"
 	"simulation-golang/simulation_game/entity/creature"
@@ -9,31 +10,56 @@ import (
 	"simulation-golang/simulation_game/render"
 )
 
+const (
+	grassNum  = 10
+	predator  = 20
+	herbivore = 40
+	rock      = 50
+)
+
 func Simulation() {
-	StartGame(field.NewSimulationMapWithSize(20, 10))
+	StartGame(field.NewSimulationMap())
 }
 
-func StartGame(simulationField *field.SimulationMap) {
-	for i := 0; i < 10; i++ {
-		position := core.Position{Width: i, Height: 0}
-		grass := entity.NewGrass(position)
-		addEntity(simulationField, grass)
+func StartGame(simulationMap *field.SimulationMap) {
+	initMap(simulationMap)
+	fmt.Println(render.RenderMap(simulationMap))
+}
+
+func initMap(simulationMap *field.SimulationMap) {
+	for i := 0; i < simulationMap.Width(); i++ {
+		for j := 0; j < simulationMap.Height(); j++ {
+
+			for i := 0; i < grassNum; i++ {
+				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
+
+				grass := entity.NewGrass(pos)
+				addEntity(simulationMap, grass)
+			}
+
+			for i := 0; i < rock; i++ {
+				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
+
+				grass := entity.NewRock(pos)
+				addEntity(simulationMap, grass)
+			}
+
+			for i := 0; i < predator; i++ {
+				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
+
+				grass := creature.NewPredator(pos)
+				addEntity(simulationMap, grass)
+			}
+
+			for i := 0; i < herbivore; i++ {
+				pos := core.Position{Width: rand.Intn(i), Height: rand.Intn(j)}
+
+				grass := creature.NewHerbivore(pos)
+				addEntity(simulationMap, grass)
+			}
+
+		}
 	}
-
-	addEntity(simulationField, entity.NewRock(core.Position{Width: 5, Height: 4}))
-	addEntity(simulationField, creature.NewHerbivore(
-		core.Position{Width: 2, Height: 2},
-		2,
-		10,
-	))
-	addEntity(simulationField, creature.NewPredator(
-		core.Position{Width: 15, Height: 7},
-		2,
-		10,
-		3,
-	))
-
-	fmt.Println(render.RenderMap(simulationField))
 }
 
 func addEntity(simulationField *field.SimulationMap, occupier core.Occupier) {
