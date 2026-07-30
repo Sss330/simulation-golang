@@ -8,8 +8,6 @@ type Rock struct {
 	position core.Position
 }
 
-var _ core.Occupier = Rock{}
-
 func (r Rock) Pos() core.Position {
 	return r.position
 }

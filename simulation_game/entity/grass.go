@@ -8,8 +8,6 @@ type Grass struct {
 	position core.Position
 }
 
-var _ core.Occupier = Grass{}
-
 func (Grass) Type() core.EntityType {
 	return core.GrassType
 }
