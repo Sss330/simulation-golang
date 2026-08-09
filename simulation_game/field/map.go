@@ -4,7 +4,7 @@ import "simulation-golang/simulation_game/core"
 
 const (
 	defaultWidth  = 50
-	defaultHeight = 25
+	defaultHeight = 20
 )
 
 type SimulationField struct {

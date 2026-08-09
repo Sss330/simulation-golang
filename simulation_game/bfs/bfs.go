@@ -19,7 +19,6 @@ func FindPath(simulationMap *field.SimulationField, startPosition core.Position,
 	cameFrom := make(map[core.Position]core.Position)
 
 	for len(queue) > 0 {
-
 		current := queue[0]
 		queue = queue[1:]
 
@@ -49,7 +48,6 @@ func FindPath(simulationMap *field.SimulationField, startPosition core.Position,
 }
 
 func restorePath(cameFrom map[core.Position]core.Position, startPosition core.Position, targetPosition core.Position) []core.Position {
-
 	path := []core.Position{targetPosition}
 	currentPosition := targetPosition
 

@@ -12,64 +12,52 @@ import (
 )
 
 const (
-	grassNum  = 10
-	predator  = 20
-	herbivore = 40
-	rock      = 50
+	grassNum  = 1
+	predator  = 1
+	herbivore = 1
+	rock      = 0
 )
 
-func Simulation() {
-	StartGame(field.NewSimulationMap())
+func StartGame() {
+	Simulation(field.NewSimulationMap())
 }
 
-func StartGame(simulationMap *field.SimulationField) {
+func Simulation(simulationMap *field.SimulationField) {
 	initMap(simulationMap)
 	for {
 		fmt.Println(render.Map(simulationMap))
-
 		time.Sleep(1 * time.Second)
 		NextTic(simulationMap)
-
 		fmt.Println(render.Map(simulationMap))
 	}
-
 }
 
 func initMap(simulationMap *field.SimulationField) {
-
 	grassAdded := 0
 	for grassAdded < grassNum {
 		pos := randomPosition(simulationMap)
-
 		grass := entity.NewGrass(pos)
-
 		if _, ok := simulationMap.Add(grass); ok {
 			grassAdded++
 		}
 	}
-
 	rockAdded := 0
 	for rockAdded < rock {
 		pos := randomPosition(simulationMap)
-
 		rock := entity.NewRock(pos)
-
 		if _, ok := simulationMap.Add(rock); ok {
 			rockAdded++
 		}
 	}
-
 	herbivoreAdded := 0
 	for herbivoreAdded < herbivore {
 		pos := randomPosition(simulationMap)
-
 		grass := creature.NewHerbivore(pos)
 
 		if _, ok := simulationMap.Add(grass); ok {
 			herbivoreAdded++
 		}
 	}
-
 	predatorAdded := 0
 	for predatorAdded < predator {
 		pos := randomPosition(simulationMap)
@@ -87,14 +75,11 @@ func randomPosition(simulationMap *field.SimulationField) core.Position {
 }
 
 func NextTic(simulationMap *field.SimulationField) {
-
 	for _, ocp := range simulationMap.Entities() {
 		animal, ok := ocp.(creature.Creature)
-
 		if !ok {
 			continue
 		}
 		animal.MakeMove(simulationMap)
 	}
-
 }

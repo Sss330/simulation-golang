@@ -22,22 +22,16 @@ func Map(simulationMap *field.SimulationField) string {
 
 	for height := 0; height < simulationMap.Height(); height++ {
 		for width := 0; width < simulationMap.Width(); width++ {
-
 			pos := core.Position{Height: height, Width: width}
-
 			ocp, ex := simulationMap.Get(pos)
-
 			if !ex {
 				result.WriteString(emptyCellSticker)
 				continue
 			}
-
 			sticker, exists := entityStickers[ocp.Type()]
-
 			if !exists {
 				sticker = "❓"
 			}
-
 			result.WriteString(sticker)
 		}
 		result.WriteByte('\n')

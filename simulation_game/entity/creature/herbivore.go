@@ -26,10 +26,13 @@ func (h *Herbivore) MakeMove(simulationMap *field.SimulationField) {
 
 	if len(path) < 2 {
 		return
+	} else if len(path) == 2 {
+		targetPosition := path[1]
+		simulationMap.Remove(targetPosition)
+		return
 	}
 
 	nextPos := path[1]
-
 	simulationMap.Move(h.position, nextPos)
 }
 
