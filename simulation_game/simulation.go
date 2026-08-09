@@ -12,10 +12,10 @@ import (
 )
 
 const (
-	grassNum  = 1
-	predator  = 1
-	herbivore = 1
-	rock      = 0
+	grassNum  = 10
+	predator  = 10
+	herbivore = 10
+	rock      = 10
 )
 
 func StartGame() {
