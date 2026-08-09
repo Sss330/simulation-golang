@@ -17,7 +17,7 @@ var entityStickers = map[core.EntityType]string{
 	core.Predator:  "🐺",
 }
 
-func RenderMap(simulationMap *field.SimulationMap) string {
+func Map(simulationMap *field.SimulationField) string {
 	var result strings.Builder
 
 	for height := 0; height < simulationMap.Height(); height++ {

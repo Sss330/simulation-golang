@@ -1,6 +1,10 @@
 package creature
 
-import "simulation-golang/simulation_game/core"
+import (
+	"simulation-golang/simulation_game/bfs"
+	"simulation-golang/simulation_game/core"
+	"simulation-golang/simulation_game/field"
+)
 
 type Predator struct {
 	position          core.Position
@@ -13,10 +17,20 @@ func (p *Predator) SetPos(position core.Position) {
 	p.position = position
 }
 
-var _ Creature = (*Predator)(nil)
+func NewPredator(position core.Position) *Predator {
+	return &Predator{position, 1, 1, 1}
+}
 
-func NewPredator(position core.Position) Predator {
-	return Predator{position, 1, 1, 1}
+func (p *Predator) MakeMove(simulationMap *field.SimulationField) {
+	path := bfs.FindPath(simulationMap, p.position, core.Herbivore)
+
+	if len(path) < 2 {
+		return
+	}
+
+	nextPos := path[1]
+
+	simulationMap.Move(p.position, nextPos)
 }
 
 func (Predator) Type() core.EntityType {

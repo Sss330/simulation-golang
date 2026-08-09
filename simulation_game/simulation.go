@@ -8,6 +8,7 @@ import (
 	"simulation-golang/simulation_game/entity/creature"
 	"simulation-golang/simulation_game/field"
 	"simulation-golang/simulation_game/render"
+	"time"
 )
 
 const (
@@ -21,12 +22,20 @@ func Simulation() {
 	StartGame(field.NewSimulationMap())
 }
 
-func StartGame(simulationMap *field.SimulationMap) {
+func StartGame(simulationMap *field.SimulationField) {
 	initMap(simulationMap)
-	fmt.Println(render.RenderMap(simulationMap))
+	for {
+		fmt.Println(render.Map(simulationMap))
+
+		time.Sleep(1 * time.Second)
+		NextTic(simulationMap)
+
+		fmt.Println(render.Map(simulationMap))
+	}
+
 }
 
-func initMap(simulationMap *field.SimulationMap) {
+func initMap(simulationMap *field.SimulationField) {
 
 	grassAdded := 0
 	for grassAdded < grassNum {
@@ -73,12 +82,19 @@ func initMap(simulationMap *field.SimulationMap) {
 	}
 }
 
-func randomPosition(simulationMap *field.SimulationMap) core.Position {
+func randomPosition(simulationMap *field.SimulationField) core.Position {
 	return core.Position{Width: rand.Intn(simulationMap.Width()), Height: rand.Intn(simulationMap.Height())}
 }
 
-func addEntity(simulationField *field.SimulationMap, occupier core.Occupier) {
-	if _, ok := simulationField.Add(occupier); !ok {
-		fmt.Println("Не удалось добавить сущность:", occupier.Type(), occupier.Pos())
+func NextTic(simulationMap *field.SimulationField) {
+
+	for _, ocp := range simulationMap.Entities() {
+		animal, ok := ocp.(creature.Creature)
+
+		if !ok {
+			continue
+		}
+		animal.MakeMove(simulationMap)
 	}
+
 }

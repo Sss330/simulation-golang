@@ -7,50 +7,59 @@ const (
 	defaultHeight = 25
 )
 
-type SimulationMap struct {
+type SimulationField struct {
 	width    int
 	height   int
 	entities map[core.Position]core.Occupier
 }
 
-func NewSimulationMap() *SimulationMap {
+func NewSimulationMap() *SimulationField {
 	return NewSimulationMapWithSize(defaultWidth, defaultHeight)
 }
 
-func NewSimulationMapWithSize(width, height int) *SimulationMap {
-	return &SimulationMap{
+func NewSimulationMapWithSize(width, height int) *SimulationField {
+	return &SimulationField{
 		width:    width,
 		height:   height,
 		entities: make(map[core.Position]core.Occupier),
 	}
 }
 
-func (m *SimulationMap) Width() int {
+func (field *SimulationField) Entities() []core.Occupier {
+	entities := make([]core.Occupier, 0, len(field.entities))
+
+	for _, occupier := range field.entities {
+		entities = append(entities, occupier)
+	}
+	return entities
+}
+
+func (m *SimulationField) Width() int {
 	return m.width
 }
 
-func (m *SimulationMap) Height() int {
+func (m *SimulationField) Height() int {
 	return m.height
 }
 
-func (m *SimulationMap) IsInside(pos core.Position) bool {
+func (m *SimulationField) IsInside(pos core.Position) bool {
 	return pos.Width >= 0 &&
 		pos.Width < m.width &&
 		pos.Height >= 0 &&
 		pos.Height < m.height
 }
 
-func (m *SimulationMap) IsOccupied(pos core.Position) bool {
+func (m *SimulationField) IsOccupied(pos core.Position) bool {
 	_, ok := m.entities[pos]
 	return ok
 }
 
-func (m *SimulationMap) Get(pos core.Position) (core.Occupier, bool) {
+func (m *SimulationField) Get(pos core.Position) (core.Occupier, bool) {
 	occupier, ok := m.entities[pos]
 	return occupier, ok
 }
 
-func (m *SimulationMap) Add(occupier core.Occupier) (core.Occupier, bool) {
+func (m *SimulationField) Add(occupier core.Occupier) (core.Occupier, bool) {
 	if occupier == nil {
 		return nil, false
 	}
@@ -64,11 +73,11 @@ func (m *SimulationMap) Add(occupier core.Occupier) (core.Occupier, bool) {
 	return occupier, true
 }
 
-func (m *SimulationMap) Remove(pos core.Position) {
+func (m *SimulationField) Remove(pos core.Position) {
 	delete(m.entities, pos)
 }
 
-func (m *SimulationMap) Move(from, to core.Position) bool {
+func (m *SimulationField) Move(from, to core.Position) bool {
 	if !m.IsInside(from) || !m.IsInside(to) || m.IsOccupied(to) {
 		return false
 	}
